@@ -17,14 +17,14 @@ export function Hero() {
           Models that<br />leave the<br /><span className="inv px-2.5">notebook</span>
         </h1>
         <p className="max-w-[640px]">
-          ML engineer with 3+ years at Bosch — forecasting, ranking, computer vision and NLP, from SAP data to deployed
+          ML engineer with 3+ years at Bosch: forecasting, ranking, computer vision and NLP, from SAP data to deployed
           models and live A/B tests. Now building LLM agents and RAG systems with proper evals.
         </p>
         <ContactLinks className="flex flex-wrap gap-x-7 gap-y-1 text-[28px]" />
       </div>
       <div className={`${SIDE} flex-[1_1_300px] items-center gap-3.5`}>
         <PixIcon name="forecast" big play />
-        <Small>TAPE 000 — TRAINING…</Small>
+        <Small>TAPE 000 · TRAINING…</Small>
       </div>
     </section>
   )
@@ -36,7 +36,7 @@ export function About() {
       <div className={`${MAIN} flex flex-col gap-5`}>
         <H2>Hello ;)<br />my name is Maria</H2>
         <p>
-          Portuguese, based in Switzerland. At Robert Bosch (Braga, 2022—2025) my title was software engineer and my work was
+          Portuguese, based in Switzerland. At Robert Bosch (Braga, 2022-2025) my title was software engineer and my work was
           data science &amp; ML end to end: ingesting SAP data, engineering features, training and validating models,
           deploying them on-prem and building the dashboards people used.
         </p>
@@ -117,9 +117,9 @@ export function Work() {
   return (
     <section id="work" className="flex flex-col gap-[22px]">
       <H2>Select tape</H2>
-      <div className="text-[30px]">▶ Side A — industry · Robert Bosch 2022—2025</div>
+      <div className="text-[30px]">▶ Side A · industry · Robert Bosch 2022-2025</div>
       <div className={GRID}>{SIDE_A.map((t) => <TapeCard key={t.tape} {...t} />)}</div>
-      <div className="mt-4 text-[30px]">▶ Side B — personal &amp; university</div>
+      <div className="mt-4 text-[30px]">▶ Side B · personal &amp; university</div>
       <div className={GRID}>{SIDE_B.map((t) => <TapeCard key={t.tape} {...t} />)}</div>
     </section>
   )

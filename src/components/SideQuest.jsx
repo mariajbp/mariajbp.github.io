@@ -76,7 +76,7 @@ export default function SideQuest() {
               <span key={`${stop}-w`}>{when}</span>,
             ])}
           </div>
-          <Body>What it taught me: [YOUR TAKEAWAY — E.G. ADAPTING FAST, WORKING WITH PEOPLE FROM ANYWHERE].</Body>
+          <Body>What it taught me: [YOUR TAKEAWAY, E.G. ADAPTING FAST, WORKING WITH PEOPLE FROM ANYWHERE].</Body>
         </div>
         <div className={MEDIA}>
           <Photo height={300} />
@@ -101,7 +101,7 @@ export default function SideQuest() {
           <div className="flex flex-wrap gap-x-[18px] gap-y-1.5 text-[30px]">
             <span className="inv px-2">ASANA</span><span>PRANAYAMA</span><span>MEDITATION</span><span>TEACHING</span>
           </div>
-          <Body>Why it's on an ML portfolio: [YOUR REASON — E.G. PATIENCE, EXPLAINING CLEARLY TO A ROOM, STAYING CALM UNDER PRESSURE].</Body>
+          <Body>Why it's on an ML portfolio: [YOUR REASON, E.G. PATIENCE, EXPLAINING CLEARLY TO A ROOM, STAYING CALM UNDER PRESSURE].</Body>
           <Body>Also off-screen: hiking, crochet and knitting.</Body>
         </div>
         <div className={MEDIA}>

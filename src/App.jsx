@@ -41,7 +41,7 @@ export default function App() {
           <Contact />
         </main>
         <footer className="inv mb-12 px-3.5 py-2 text-[clamp(24px,3.2vw,38px)] leading-[1.05]">
-          <div>Press (1–7) to change channel · (▲▼) in the menu and <span className="ok text-[.8em]">OK</span></div>
+          <div>Press (1-7) to change channel · (▲▼) in the menu and <span className="ok text-[.8em]">OK</span></div>
           <div className="flex flex-wrap justify-between gap-2">
             <span>Press <a href="#top" className="inv no-underline hover:bg-hi">(MENU)</a> to return</span>
             <span>© {new Date().getFullYear()} MARIA_PIRES</span>
