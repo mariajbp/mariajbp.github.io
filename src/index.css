@@ -1,0 +1,114 @@
+@import "@fontsource/vt323";
+@import "tailwindcss";
+
+/* VHS menu theme — change --color-scr to restyle the whole site */
+@theme {
+  --color-scr: #1B2DB3; /* screen blue */
+  --color-fg: #F2F4FF;  /* OSD white */
+  --color-hi: #FFE14D;  /* focus / hover yellow */
+  --color-rec: #FF4B3E;
+  --font-vhs: 'VT323', ui-monospace, monospace;
+  --animate-blink: blink 1.2s steps(2, start) infinite;
+  @keyframes blink { to { visibility: hidden; } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-scr);
+    color: var(--color-fg);
+    font-family: var(--font-vhs);
+    font-size: 26px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-shadow: 1px 0 currentColor;
+  }
+  a { color: var(--color-fg); }
+  a:hover { color: var(--color-hi); }
+  :focus-visible { outline: 3px dashed var(--color-hi); outline-offset: 3px; }
+  section[id], header[id] { scroll-margin-top: 72px; }
+  @media (max-width: 900px) { section[id], header[id] { scroll-margin-top: 124px; } }
+  @media (max-width: 600px) { body { font-size: 22px; } }
+}
+
+/* OSD pieces */
+@utility inv { background: var(--color-fg); color: var(--color-scr); text-shadow: 1px 0 var(--color-scr); }
+@utility ok { display: inline-flex; align-items: center; justify-content: center; border: 3px solid currentColor; border-radius: 10px; padding: 0 6px; line-height: 1; }
+@utility lnk { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+@utility scan { background: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px); }
+@utility seg { background: repeating-linear-gradient(90deg, var(--color-fg) 0 6px, transparent 6px 11px); }
+@utility dash { background: repeating-linear-gradient(90deg, var(--color-fg) 0 12px, transparent 12px 22px); }
+@utility ticks { background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), var(--color-fg) calc(10% - 3px) 10%); }
+@utility halftone {
+  background-image: radial-gradient(circle, var(--color-fg) 0 2.2px, transparent 2.6px);
+  background-size: 9px 9px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 18%, rgba(0,0,0,.35) 48%, transparent 74%);
+}
+
+/* ---------- VCR effects ---------- */
+
+/* white static, tiled; jittered by the noise keyframes */
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise .18s steps(3) infinite;
+}
+@keyframes noise {
+  0% { background-position: 0 0; }
+  33% { background-position: -61px 37px; }
+  66% { background-position: 43px -89px; }
+  100% { background-position: -17px 71px; }
+}
+
+/* power-on: static fades, OSD appears, whole screen collapses away */
+.boot { animation: boot-off .25s 2s steps(3) forwards; }
+.boot-static { animation: noise .18s steps(3) infinite, fade-out .5s .35s steps(4) forwards; }
+.boot-osd { opacity: 0; animation: appear 0s .6s forwards; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes appear { to { opacity: 1; } }
+@keyframes boot-off { to { transform: scaleY(.004); opacity: 0; } }
+
+/* channel change: the picture tears for a moment */
+.glitch #screen { animation: tear .32s steps(4); }
+@keyframes tear {
+  0% { transform: translateX(-14px) skewX(4deg); filter: hue-rotate(40deg); }
+  33% { transform: translateX(10px); clip-path: inset(10% 0 30% 0); }
+  66% { transform: translateX(-6px) skewX(-3deg); }
+  100% { transform: none; }
+}
+
+/* rolling tracking band */
+.tracking {
+  top: 0; height: 120px;
+  opacity: .12;
+  mask-image: linear-gradient(transparent, #000 40%, #000 60%, transparent);
+  animation: roll 9s linear infinite, noise .18s steps(3) infinite;
+}
+@keyframes roll { from { transform: translateY(-120px); } to { transform: translateY(100vh); } }
+
+/* subtle CRT flicker on the scanlines */
+.scan { animation: flicker 5s steps(1) infinite; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: .75; } 48% { opacity: 1; } 82% { opacity: .85; } }
+
+.osd { text-shadow: 2px 2px 0 rgb(0 0 0 / .45), 1px 0 currentColor; }
+
+/* bars fill in steps, like an OSD volume meter */
+[data-reveal] { transform-origin: left; transition: transform 1s steps(12); }
+[data-reveal]:not([data-on]) { transform: scaleX(0); }
+
+/* toolbox tracking needle drifts while it "finds" the signal */
+.tracking-needle { animation: drift 3.5s steps(6) infinite alternate; }
+@keyframes drift { from { left: 48%; } to { left: 66%; } }
+
+/* pixel icons ripple column by column */
+@keyframes pix { 50% { opacity: .2; } }
+.pix-play i, .group:hover .pix-hover i, .group:focus-within .pix-hover i {
+  animation: pix 1.1s steps(2) infinite;
+  animation-delay: calc(var(--c) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .tracking { display: none; }
+}
