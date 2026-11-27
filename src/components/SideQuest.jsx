@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { STOPS } from '../data.js'
-import { Bar, Body, Photo, H2, Small } from './ui.jsx'
+import { Bar, Body, H2 } from './ui.jsx'
 import { glitch } from '../vcr.js'
 
 const TABS = [
@@ -17,7 +17,6 @@ function Panel({ id, active, children }) {
 }
 
 const TEXT = 'min-w-0 flex flex-[999_1_480px] flex-col gap-[18px]'
-const MEDIA = 'min-w-0 flex flex-[1_1_300px] flex-col gap-3'
 
 export default function SideQuest() {
   const [tab, setTab] = useState('travel')
@@ -97,11 +96,6 @@ export default function SideQuest() {
             <span className="inv px-2">HATHA</span><span>ASHTANGA</span><span>PRANAYAMA</span><span>MEDITATION</span><span>TEACHING</span>
           </div>
           <Body>Why it's on an ML portfolio: PATIENCE, EXPLAINING CLEARLY TO A ROOM, STAYING CALM UNDER PRESSURE.</Body>
-        </div>
-        <div className={MEDIA}>
-          <Photo height={300} />
-          <Small className="flex justify-between"><span>[YTT PHOTO]</span><span>RISHIKESH</span></Small>
-          <div className="text-right text-[40px] leading-[.95]">200:00:00<br />SP</div>
         </div>
       </Panel>
     </section>

@@ -3,7 +3,7 @@
 export const LINKS = [
   { label: '▶ GITHUB', href: 'https://github.com/mariajbp' },
   { label: '▶ LINKEDIN', href: 'https://www.linkedin.com/in/mariajbp/' },
-  { label: '▶ EMAIL', href: 'mailto:[YOUR EMAIL]' },
+  { label: '▶ EMAIL', href: 'mailto:mariajbp00@gmail.com' },
   { label: '⏏ CV.PDF', href: '[YOUR CV LINK]' },
 ]
 

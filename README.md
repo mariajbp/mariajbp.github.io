@@ -8,7 +8,8 @@
 
 <p align="center">
   <a href="https://mariajbp.github.io"><b>▶ PLAY THE FULL SITE</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/mariajbp/">▶ LINKEDIN</a>
+  <a href="https://www.linkedin.com/in/mariajbp/">▶ LINKEDIN</a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="mailto:mariajbp00@gmail.com">▶ EMAIL</a>
 </p>
 
 ---
