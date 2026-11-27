@@ -79,11 +79,14 @@ export const TOOLS = [
   ['INSIGHT', 'A/B TESTING', 'POWER BI', 'TABLEAU'],
 ]
 
+// The 2026 trip, one row per country (from mariatheexplorer trips.json)
 export const STOPS = [
-  ['STOP 01', '[COUNTRY / CITY]', '[MONTH]'],
-  ['STOP 02', '[COUNTRY / CITY]', '[MONTH]'],
-  ['STOP 03', '[COUNTRY / CITY]', '[MONTH]'],
-  ['STOP 04', 'Rishikesh, India · 200h YTT', '[MONTH]'],
+  ['STOP 01', 'Vietnam · Hanoi to Ho Chi Minh City', 'JAN'],
+  ['STOP 02', 'Cambodia · Phnom Penh, Koh Rong, Siem Reap', ''],
+  ['STOP 03', 'Thailand · Bangkok, Chiang Mai, Pai, the islands', ''],
+  ['STOP 04', 'India · Rishikesh (200h YTT), Varanasi, Agra, Jaipur', ''],
+  ['STOP 05', 'Nepal · Kathmandu, 10-day Manaslu trek, Pokhara', ''],
+  ['STOP 06', 'Georgia & Armenia · Mestia to Ushguli, Kazbegi, Yerevan', 'JUL'],
   ['END', 'Switzerland', '2026'],
 ]
 

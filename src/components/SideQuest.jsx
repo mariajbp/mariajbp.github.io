@@ -67,7 +67,7 @@ export default function SideQuest() {
       <Panel id="travel" active={tab === 'travel'}>
         <div className={TEXT}>
           <p className="text-[28px]">
-            In December 2025 I pressed pause: left my job at Bosch and went backpacking. [ONE LINE ON WHERE YOU WENT AND WHY.]
+            In December 2025 I pressed pause: left my job at Bosch and went backpacking. Seven months solo in 2026, from Hanoi to the Caucasus.
           </p>
           <div className="grid grid-cols-[110px_minmax(0,1fr)_auto] gap-x-4 gap-y-2.5 text-[26px] max-sm:grid-cols-[90px_minmax(0,1fr)] max-sm:[&>:nth-child(3n)]:col-start-2">
             {STOPS.flatMap(([stop, place, when]) => [
