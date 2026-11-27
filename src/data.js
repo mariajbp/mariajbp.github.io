@@ -30,30 +30,32 @@ export const LANGUAGES = [
 export const CAREER = [
   { when: '2017-2022', what: 'BSc + MSc Software Engineering · Univ. do Minho' },
   { when: '2021-2022', what: 'VP of CeSIUM · ran SEI 2022 · co-led a team of 26 · represented 1,200 students' },
-  { when: '2022-2025', what: 'Robert Bosch, Braga · software engineer doing DS / ML' },
+  { when: '2022-2025', what: 'Robert Bosch, Braga · ML engineer' },
   { when: '2026', what: 'Backpacking side quest ▶▶ move to Switzerland' },
-  { when: 'NOW ▶', what: 'LLM agents & RAG · next ML role' },
+  { when: 'NOW ▶', what: 'Looking for the next challenge' },
 ]
 
 export const SIDE_A = [
-  { tape: '01', tag: 'FORECASTING', icon: 'forecast', title: 'Overstock & stockout', stack: 'LIGHTGBM · TIME SERIES · HIVE',
-    body: 'Time-series forecasting with LightGBM to flag overstock and stockout risk, fed by SAP data pulled through Redshift into Hive.' },
-  { tape: '02', tag: 'RANKING', icon: 'rank', title: 'Supplier ranking', stack: 'RANKING · A/B TESTING · NLP FEATURES',
-    body: 'A ranking model for suppliers, validated with a live A/B test: rolled out to a subset of suppliers and regions and compared with the previous approach.' },
-  { tape: '03', tag: 'CLUSTERING', icon: 'cluster', title: 'Supplier clustering', stack: 'NLP · CLUSTERING · SCIKIT-LEARN',
-    body: 'A clustering algorithm grouping suppliers, built on NLP feature engineering, the same NLP layer I used across all my models.' },
-  { tape: '04', tag: 'VISION', icon: 'detect', title: 'Object detection', stack: 'YOLO · CUDA · OPENCV · OCR',
-    body: 'YOLOv7 / YOLOv8 detectors trained with distributed multi-GPU CUDA, alongside OpenCV and OCR work.' },
-  { tape: '05', tag: 'DATA + MLOPS', icon: 'pipe', title: 'Pipelines & dashboards', stack: 'REDSHIFT · HIVE · POWER BI · TABLEAU',
-    body: 'SAP → Redshift → Hive ingestion, on-prem model deployment, and Power BI / Tableau dashboards on top.' },
+  { tape: '01', tag: 'FORECASTING', icon: 'forecast', title: 'Inventory trend detection', stack: 'LIGHTGBM · TIME SERIES · CI/CD',
+    body: 'Owned the full ML lifecycle: time-series forecasting with LightGBM to model overstock and stockout risk, from data collection and features to evaluation and production deployment through CI/CD.' },
+  { tape: '02', tag: 'RANKING', icon: 'rank', title: 'Supplier ranking', stack: 'SCIKIT-LEARN · GRADIENT BOOSTING · A/B TESTING',
+    body: 'Gradient boosting and linear regression on features from several data sources, turning business criteria into ranking objectives. Validated with a live A/B test on a subset of suppliers and regions before wider rollout.' },
+  { tape: '03', tag: 'PREDICTION', icon: 'delay', title: 'Supplier delay prediction', stack: 'FEATURE ENGINEERING · STATISTICS · TUNING',
+    body: 'Statistical and ML methods to predict supplier delays more accurately: time-based and derived features combined across operational tables, plus hyperparameter tuning.' },
+  { tape: '04', tag: 'VISION', icon: 'detect', title: 'Pallet label detection', stack: 'YOLOV7 · YOLOV8 · OPENCV',
+    body: 'Trained and validated YOLOv7 and YOLOv8 models to detect master labels and stickers on shipping pallets, with OpenCV for data prep, picking the best model on its metrics to automate pallet checks.' },
+  { tape: '05', tag: 'BIG DATA', icon: 'pipe', title: 'Data pipelines', stack: 'SPARK · SQL · REDSHIFT',
+    body: 'Scalable Spark and SQL pipelines loading large volumes of supply chain data into Amazon Redshift, including schema and data quality decisions, feeding forecasting models and dashboards in production.' },
+  { tape: '06', tag: 'BI', icon: 'dash', title: 'Supply chain dashboards', stack: 'PYSPARK · TABLEAU',
+    body: 'End-to-end BI reporting: large-scale data prepared with PySpark, then Tableau dashboards that surface logistics bottlenecks for faster, data-driven decisions.' },
 ]
 
 export const SIDE_B = [
-  { tape: '06', tag: '2026 · REC', icon: 'hike', title: 'Hiking Planner', stack: 'PYDANTIC-AI · FASTAPI · DOCKER', url: '[HIKING PLANNER URL]',
+  { tape: '07', tag: '2026 · REC', icon: 'hike', title: 'Hiking Planner', stack: 'PYDANTIC-AI · FASTAPI · DOCKER', url: '[HIKING PLANNER URL]',
     body: 'LLM agent that plans a hike from one sentence, with tools for weather, Swiss public transport and trails. Traced with Langfuse, monitored with Sentry.' },
-  { tape: '07', tag: '2026', icon: 'yarn', title: 'Crochet Pattern Assistant', stack: 'QDRANT · VLLM · EVALS', url: '[CROCHET ASSISTANT URL]',
+  { tape: '08', tag: '2026', icon: 'yarn', title: 'Crochet Pattern Assistant', stack: 'QDRANT · VLLM · EVALS', url: '[CROCHET ASSISTANT URL]',
     body: 'RAG assistant that explains crochet notation, on open-source LLMs served with Ollama / vLLM, measured against an evaluation set in Langfuse.' },
-  { tape: '08', tag: 'UNIVERSITY', icon: 'plus', title: 'Symptom recommender', stack: 'PYTHON · RECSYS', url: '[RECOMMENDER URL]',
+  { tape: '09', tag: 'UNIVERSITY', icon: 'plus', title: 'Symptom recommender', stack: 'PYTHON · RECSYS', url: '[RECOMMENDER URL]',
     body: 'A Python recommendation system that suggests likely diagnoses from symptoms, to help get to a diagnosis faster.' },
 ]
 
@@ -86,7 +88,8 @@ export const STOPS = [
   ['STOP 03', 'Thailand · Bangkok, Chiang Mai, Pai, the islands', ''],
   ['STOP 04', 'India · Rishikesh (200h YTT), Varanasi, Agra, Jaipur', ''],
   ['STOP 05', 'Nepal · Kathmandu, 10-day Manaslu trek, Pokhara', ''],
-  ['STOP 06', 'Georgia & Armenia · Mestia to Ushguli, Kazbegi, Yerevan', 'JUL'],
+  ['STOP 06', 'Georgia · Tbilisi, Mestia to Ushguli, Kazbegi', ''],
+  ['STOP 07', 'Armenia · Yerevan', 'AUG'],
   ['END', 'Switzerland', '2026'],
 ]
 
@@ -94,7 +97,8 @@ export const STOPS = [
 export const ICONS = {
   forecast: ['..............', '...........33.', '..........3...', '.......3.3....', '......3.3.....', '..3..3........', '.3.33.........', '3.............', '22222222222222', '.1.1.1.1.1.1.1'],
   rank: ['..............', '.3............', '.3.3..........', '.3.3.3........', '.3.3.3.3......', '.3.3.3.3.2....', '.3.3.3.3.2.2..', '.3.3.3.3.2.2.1', '.3.3.3.3.2.2.1', '11111111111111'],
-  cluster: ['.33...........', '3332......1...', '.33.....1.11..', '.......1111...', '..........1...', '...2..........', '..222.....33..', '.22222...3333.', '..222.....33..', '..............'],
+  delay: ['....33333...3.', '...3.....3..3.', '..3...3...3.3.', '..3...3...3.3.', '..3...333.3...', '..3.......3.3.', '...3.....3....', '....33333.....', '..............', '11111111111111'],
+  dash: ['33333333333333', '3............3', '3.2.......1..3', '3.22.....1.1.3', '3.222...1....3', '3.2222.1.....3', '3............3', '33333333333333', '......33......', '....333333....'],
   detect: ['3333333.......', '3.....3.......', '3.222.3.......', '3.222.3.......', '3333333.......', '.......3333333', '.......3.....3', '.......3.111.3', '.......3.111.3', '.......3333333'],
   pipe: ['333....333....', '3.3333.3.3333.', '333..3.333..3.', '.....3......3.', '...333.....333', '...3.3.....3.3', '...333.....333', '..............', '22222222222222', '..............'],
   hike: ['..............', '.........1....', '........232...', '.......33333..', '...2..3333333.', '..333333333333', '.3333333333333', '33333333333333', '22222222222222', '11111111111111'],

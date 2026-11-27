@@ -14,8 +14,8 @@ export function Hero() {
           REC&nbsp;&nbsp;OPEN TO ML / AI ROLES · CH + RELOCATION
         </div>
         <p className="max-w-[640px]">
-          ML engineer with 3+ years at Bosch: forecasting, ranking, computer vision and NLP, from SAP data to deployed
-          models and live A/B tests. Now building LLM agents and RAG systems with proper evals.
+          ML engineer at Bosch for 3+ years: forecasting, ranking, delay prediction and computer vision, from big data
+          pipelines to deployed models and live A/B tests. Looking for the next challenge.
         </p>
         <ContactLinks className="flex flex-wrap gap-x-7 gap-y-1 text-[28px]" />
       </div>
@@ -33,12 +33,12 @@ export function About() {
       <div className={`${MAIN} flex flex-col gap-5`}>
         <H2>Hello ;)<br />my name is Maria</H2>
         <p>
-          Portuguese, based in Switzerland. At Robert Bosch (Braga, 2022-2025) my title was software engineer and my work was
-          data science &amp; ML end to end: ingesting SAP data, engineering features, training and validating models,
-          deploying them on-prem and building the dashboards people used.
+          Portuguese, based in Switzerland. At Robert Bosch (Braga, 2022-2025) I was an ML engineer and owned
+          the full ML lifecycle: data collection and pipelines, feature engineering, training and evaluation, deployment
+          through CI/CD, and the dashboards people used. I turned stakeholders' operational questions into models.
         </p>
         <p>
-          I write tests for everything (pytest), work in two-week sprints, and mentored an intern for six months. Before
+          I write tests for everything (pytest), work in two-week sprints, and mentored and onboarded an intern over six months. Before
           that: BSc + MSc in Software Engineering at Univ. do Minho, and vice-president of CeSIUM, the software
           engineering students' association.
         </p>
