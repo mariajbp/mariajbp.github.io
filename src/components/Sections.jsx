@@ -59,9 +59,8 @@ export function About() {
         </div>
       </div>
       <div className={`${SIDE} flex-[1_1_320px] gap-3`}>
-        {/* Real photo: put it in public/ and use <Photo height={420} src="/maria.jpg" alt="Maria Pires" /> */}
-        <Photo height={420} />
-        <Small className="flex justify-between"><span>[YOUR PHOTO]</span><span>TAPE 001</span></Small>
+        <Photo height={420} src={`${import.meta.env.BASE_URL}maria.jpg`} alt="Maria Pires" />
+        <Small className="flex justify-between"><span>REC ● MARIA_PIRES</span><span>TAPE 001</span></Small>
       </div>
     </section>
   )

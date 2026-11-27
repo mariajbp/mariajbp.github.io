@@ -27,6 +27,16 @@ export default function App() {
     <>
       <Boot />
       <Osd />
+      <svg aria-hidden="true" width="0" height="0" className="absolute">
+        <filter id="vhs-split" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values="0" result="g" />
+          <feOffset in="g" dx="4" result="gr" />
+          <feColorMatrix in="gr" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="g" dx="-2" result="gc" />
+          <feColorMatrix in="gc" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c" />
+          <feBlend in="r" in2="c" mode="screen" />
+        </filter>
+      </svg>
       <div aria-hidden="true" className="scan pointer-events-none fixed inset-0 z-[2]" />
       <div id="screen" className="relative z-[1] mx-auto flex max-w-[1180px] flex-col gap-14 px-6 pt-8 pb-10">
         <Header />

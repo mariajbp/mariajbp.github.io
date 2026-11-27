@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://mariajbp.github.io"><b>▶ PLAY THE FULL SITE</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/mariajbp">▶ GITHUB</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://linkedin.com/in/mariajbpires">▶ LINKEDIN</a>
+  <a href="https://www.linkedin.com/in/mariajbp/">▶ LINKEDIN</a>
 </p>
 
 ---

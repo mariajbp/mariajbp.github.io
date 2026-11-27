@@ -40,6 +40,7 @@ export function Osd() {
   const [counter, setCounter] = useState('0:00:00')
   const [flash, setFlash] = useState(null)
   const [noisy, setNoisy] = useState(false)
+  const [current, setCurrent] = useState(null) // { n, top }: channel on screen once the hero has scrolled away
 
   useEffect(() => {
     let lastY = scrollY
@@ -52,6 +53,11 @@ export function Osd() {
       lastT = now
       setMode(Math.abs(v) > 1.5 ? (v > 0 ? 'FF' : 'REW') : 'PLAY')
       setCounter(tapeCounter(scrollY / Math.max(document.documentElement.scrollHeight - innerHeight, 1)))
+      const hero = document.querySelector('main > section')
+      const on = CHANNELS.filter(([id]) => document.getElementById(id)?.getBoundingClientRect().top <= innerHeight * 0.45).pop()
+      // sits just under the sticky nav, which wraps to several rows on phones
+      const top = (document.querySelector('nav')?.getBoundingClientRect().bottom ?? 0) + 8
+      setCurrent(hero && hero.getBoundingClientRect().bottom <= 0 && on ? { n: channelOf(on[0]), top } : null)
       clearTimeout(idle)
       idle = setTimeout(() => setMode('PAUSE'), 3000)
     }
@@ -110,6 +116,12 @@ export function Osd() {
           </>
         )}
       </div>
+      {!flash && current && (
+        <div aria-hidden="true" style={{ top: current.top }} className="osd pointer-events-none fixed right-6 z-[5] text-right leading-none">
+          <div className="text-[clamp(32px,4vw,48px)]">CH {String(current.n).padStart(2, '0')}</div>
+          <div className="text-[22px]">{CHANNELS[current.n - 1][1]}</div>
+        </div>
+      )}
       <div aria-hidden="true" className="osd pointer-events-none fixed bottom-3 left-6 z-[5] flex gap-6 text-[24px] sm:text-[30px]">
         <span className={mode === 'PAUSE' ? 'animate-blink' : ''}>{MODES[mode]}</span>
         <span>{counter}</span>

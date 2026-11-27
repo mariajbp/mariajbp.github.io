@@ -18,9 +18,13 @@ export function Bar({ pct, label }) {
 export function Photo({ height, src, alt = '' }) {
   return (
     <div className="border-[3px] border-fg p-3" style={{ height }}>
-      {src
-        ? <img src={src} alt={alt} className="block size-full object-cover mix-blend-screen grayscale contrast-125" />
-        : <div className="halftone size-full" />}
+      {src ? (
+        <div className="vhs-photo relative size-full overflow-hidden">
+          <img src={src} alt={alt} className="block size-full object-cover object-top" />
+          <div aria-hidden="true" className="scan absolute inset-0" />
+          <div aria-hidden="true" className="noise absolute inset-0 opacity-10" />
+        </div>
+      ) : <div className="halftone size-full" />}
     </div>
   )
 }
