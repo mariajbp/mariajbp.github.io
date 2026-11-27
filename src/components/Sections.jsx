@@ -13,9 +13,6 @@ export function Hero() {
           <span aria-hidden="true" className="inline-block size-[18px] shrink-0 animate-blink rounded-full bg-rec motion-reduce:animate-none" />
           REC&nbsp;&nbsp;OPEN TO ML / AI ROLES · CH + RELOCATION
         </div>
-        <h1 className="text-[clamp(60px,9vw,120px)] leading-[.88]">
-          Models that<br />leave the<br /><span className="inv px-2.5">notebook</span>
-        </h1>
         <p className="max-w-[640px]">
           ML engineer with 3+ years at Bosch: forecasting, ranking, computer vision and NLP, from SAP data to deployed
           models and live A/B tests. Now building LLM agents and RAG systems with proper evals.

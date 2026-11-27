@@ -76,12 +76,7 @@ export default function SideQuest() {
               <span key={`${stop}-w`}>{when}</span>,
             ])}
           </div>
-          <Body>What it taught me: [YOUR TAKEAWAY, E.G. ADAPTING FAST, WORKING WITH PEOPLE FROM ANYWHERE].</Body>
-        </div>
-        <div className={MEDIA}>
-          <Photo height={300} />
-          <Small className="flex justify-between"><span>[TRAVEL PHOTO]</span><span>REC ●</span></Small>
-          <div className="flex justify-center gap-[22px] text-[32px]">
+          <div className="flex gap-[22px] text-[32px]">
             <button type="button" onClick={() => step(-1)} aria-label="Previous tape" className="cursor-pointer hover:text-hi">◀◀</button>
             <span aria-hidden="true">▶</span><span aria-hidden="true">❚❚</span>
             <button type="button" onClick={() => step(1)} aria-label="Next tape" className="cursor-pointer hover:text-hi">▶▶</button>
@@ -93,16 +88,15 @@ export default function SideQuest() {
       <Panel id="yoga" active={tab === 'yoga'}>
         <div className={TEXT}>
           <p className="text-[28px]">
-            I'm a certified yoga teacher: 200-hour Yoga Teacher Training in Rishikesh, India. [ONE LINE ON WHAT THE TRAINING WAS LIKE.]
+            I'm a certified yoga teacher: 200-hour Yoga Teacher Training in Rishikesh, India.
           </p>
           <div className="grid grid-cols-[120px_minmax(0,1fr)_90px] items-center gap-x-4 gap-y-3">
             <span>HOURS</span><Bar pct={100} label="200 hours completed" /><span>200H</span>
           </div>
           <div className="flex flex-wrap gap-x-[18px] gap-y-1.5 text-[30px]">
-            <span className="inv px-2">ASANA</span><span>PRANAYAMA</span><span>MEDITATION</span><span>TEACHING</span>
+            <span className="inv px-2">HATHA</span><span>ASHTANGA</span><span>PRANAYAMA</span><span>MEDITATION</span><span>TEACHING</span>
           </div>
-          <Body>Why it's on an ML portfolio: [YOUR REASON, E.G. PATIENCE, EXPLAINING CLEARLY TO A ROOM, STAYING CALM UNDER PRESSURE].</Body>
-          <Body>Also off-screen: hiking, crochet and knitting.</Body>
+          <Body>Why it's on an ML portfolio: PATIENCE, EXPLAINING CLEARLY TO A ROOM, STAYING CALM UNDER PRESSURE.</Body>
         </div>
         <div className={MEDIA}>
           <Photo height={300} />

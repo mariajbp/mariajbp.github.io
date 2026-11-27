@@ -59,8 +59,7 @@ export default function Header() {
       </div>
 
       <header id="top" className="inv px-4 py-2.5 text-center text-[clamp(34px,5vw,56px)] leading-none">
-        <div>Maria Pires</div>
-        <div>Machine Learning Engineer</div>
+        <h1 className="font-normal">Maria Pires<br />Machine Learning Engineer</h1>
       </header>
 
       <nav aria-label="Sections" onKeyDown={onNavKey} className="sticky top-0 z-[3] -mt-6 flex flex-wrap gap-x-[18px] gap-y-2 bg-scr py-1.5 text-[32px]">
