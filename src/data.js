@@ -55,8 +55,10 @@ export const SIDE_B = [
     body: 'LLM agent that plans a hike from one sentence, with tools for weather, Swiss public transport and trails. Traced with Langfuse, monitored with Sentry.' },
   { tape: '08', tag: '2026', icon: 'yarn', title: 'Crochet Pattern Assistant', stack: 'QDRANT · VLLM · EVALS', url: '[CROCHET ASSISTANT URL]',
     body: 'RAG assistant that explains crochet notation, on open-source LLMs served with Ollama / vLLM, measured against an evaluation set in Langfuse.' },
-  { tape: '09', tag: 'UNIVERSITY', icon: 'plus', title: 'Symptom recommender', stack: 'PYTHON · RECSYS', url: '[RECOMMENDER URL]',
-    body: 'A Python recommendation system that suggests likely diagnoses from symptoms, to help get to a diagnosis faster.' },
+  { tape: '09', tag: '2026', icon: 'count', title: 'Knit Row Counter', stack: 'HTML · JAVASCRIPT · LOCALSTORAGE', url: 'https://mariajbp.github.io/knit-row-counter/',
+    body: 'A tiny, very pink row counter for knitters who keep losing count. Works in the browser and remembers your count between visits.' },
+  { tape: '10', tag: 'UNIVERSITY', icon: 'plus', title: 'Medical exam recommender', stack: 'PYTHON · JUPYTER · RECSYS', url: 'https://github.com/mariajbp/LEI',
+    body: 'A recommendation system that suggests which medical exams to run based on a patient\'s symptoms, to support clinical diagnosis.' },
 ]
 
 export const PROCESS = [
@@ -103,5 +105,6 @@ export const ICONS = {
   pipe: ['333....333....', '3.3333.3.3333.', '333..3.333..3.', '.....3......3.', '...333.....333', '...3.3.....3.3', '...333.....333', '..............', '22222222222222', '..............'],
   hike: ['..............', '.........1....', '........232...', '.......33333..', '...2..3333333.', '..333333333333', '.3333333333333', '33333333333333', '22222222222222', '11111111111111'],
   yarn: ['....223322....', '..2333333332..', '.233122133332.', '.331223312333.', '3312233122333.', '3122331223331.', '.223312233122.', '.233122331232.', '..2331223312..', '....223322...3'],
+  count: ['..............', '.3..3..3..3.3.', '.3..3..3..3...', '.3..3..33.3...', '.3..3.33..3...', '.3..3..3..3...', '.33.3..3..3...', '33..3..3..3...', '22222222222222', '.1.1.1.1.1.1.1'],
   plus: ['.....3333.....', '.....3333.....', '.....3333.....', '.333333333333.', '.333333333333.', '.333333333333.', '.....3333.....', '.....3333.....', '.....3333.....', '..............'],
 }
