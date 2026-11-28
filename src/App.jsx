@@ -60,7 +60,7 @@ export default function App() {
         </filter>
       </svg>
       <div aria-hidden="true" className="scan pointer-events-none fixed inset-0 z-[2]" />
-      <div id="screen" className="relative z-[1] mx-auto flex max-w-[1180px] flex-col gap-8 px-6 pt-6 pb-10 md:gap-14 md:pt-8">
+      <div id="screen" className="relative z-[1] mx-auto flex max-w-[1180px] flex-col gap-8 px-6 pt-6 pb-16 md:gap-14 md:pt-8 md:pb-10">
         <Header />
         <main className="flex flex-col">
           <Hero />

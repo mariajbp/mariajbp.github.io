@@ -105,10 +105,11 @@ export function Osd() {
     }
   }, [])
 
+  const barCh = flash ?? (current && { n: current.n, label: CHANNELS[current.n - 1][1] })
   return (
     <>
       {noisy && <div aria-hidden="true" className="noise pointer-events-none fixed inset-0 z-40 opacity-70" />}
-      <div role="status" className="osd pointer-events-none fixed top-3 right-6 z-[5] text-right">
+      <div role="status" className="osd pointer-events-none fixed top-3 right-6 z-[5] text-right max-md:sr-only">
         {flash && (
           <>
             <div className="text-[clamp(44px,6vw,72px)] leading-none">CH {String(flash.n).padStart(2, '0')}</div>
@@ -117,14 +118,16 @@ export function Osd() {
         )}
       </div>
       {!flash && current && (
-        <div aria-hidden="true" style={{ top: current.top }} className="osd pointer-events-none fixed right-6 z-[5] text-right leading-none">
+        <div aria-hidden="true" style={{ top: current.top }} className="osd pointer-events-none fixed right-6 z-[5] text-right leading-none max-md:hidden">
           <div className="text-[clamp(32px,4vw,48px)]">CH {String(current.n).padStart(2, '0')}</div>
           <div className="text-[22px]">{CHANNELS[current.n - 1][1]}</div>
         </div>
       )}
-      <div aria-hidden="true" className="osd pointer-events-none fixed bottom-3 left-6 z-[5] flex gap-6 text-[24px] sm:text-[30px]">
+      {/* phones: a solid bar along the bottom with the channel on the right, so the OSD never sits on text */}
+      <div aria-hidden="true" className="osd pointer-events-none fixed z-[5] flex gap-6 text-[24px] max-md:inset-x-0 max-md:bottom-0 max-md:items-baseline max-md:border-t-[3px] max-md:border-fg max-md:bg-scr max-md:px-6 max-md:py-1.5 md:bottom-3 md:left-6 md:text-[30px]">
         <span className={mode === 'PAUSE' ? 'animate-blink' : ''}>{MODES[mode]}</span>
         <span>{counter}</span>
+        {barCh && <span className="ml-auto md:hidden">CH {String(barCh.n).padStart(2, '0')} {barCh.label}</span>}
       </div>
       <div aria-hidden="true" className="noise tracking pointer-events-none fixed inset-x-0 z-[2]" />
     </>
