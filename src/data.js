@@ -51,10 +51,10 @@ export const SIDE_A = [
 ]
 
 export const SIDE_B = [
-  { tape: '07', tag: '2026 · REC', icon: 'hike', title: 'Hiking Planner', stack: 'PYDANTIC-AI · FASTAPI · DOCKER', url: '[HIKING PLANNER URL]',
-    body: 'LLM agent that plans a hike from one sentence, with tools for weather, Swiss public transport and trails. Traced with Langfuse, monitored with Sentry.' },
-  { tape: '08', tag: '2026', icon: 'yarn', title: 'Crochet Pattern Assistant', stack: 'QDRANT · VLLM · EVALS', url: '[CROCHET ASSISTANT URL]',
-    body: 'RAG assistant that explains crochet notation, on open-source LLMs served with Ollama / vLLM, measured against an evaluation set in Langfuse.' },
+  { tape: '07', tag: '2026 · REC', icon: 'hike', title: 'Hiking Agent', stack: 'PYDANTIC AI · SWISS OPEN DATA · PYTEST', url: 'https://github.com/mariajbp/hiking-agent',
+    body: 'LLM agent that turns a plain-language request into a Swiss day-hike plan: trail, train and bus there and back, the weather for the hours on the trail, and a go / caution / no-go verdict. Live data from swisstopo, transport.opendata.ch and Open-Meteo.' },
+  { tape: '08', tag: '2026', icon: 'yarn', title: 'Crochet Pattern Assistant', stack: 'QDRANT · OLLAMA · VLLM · LANGFUSE', url: 'https://github.com/mariajbp/crochet-pattern-assistant',
+    body: 'RAG assistant that explains crochet notation on self-hosted open-weight LLMs. Benchmarked 28 retrieval setups; hybrid retrieval lifted MRR@10 from 0.685 to 0.842 and hit@5 to 98%. Traced in Langfuse.' },
   { tape: '09', tag: '2026', icon: 'count', title: 'Knit Row Counter', stack: 'HTML · JAVASCRIPT · LOCALSTORAGE', url: 'https://mariajbp.github.io/knit-row-counter/',
     body: 'A tiny, very pink row counter for knitters who keep losing count. Works in the browser and remembers your count between visits.' },
   { tape: '10', tag: 'UNIVERSITY', icon: 'plus', title: 'Medical exam recommender', stack: 'PYTHON · JUPYTER · RECSYS', url: 'https://github.com/mariajbp/LEI',
