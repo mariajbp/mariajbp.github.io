@@ -7,8 +7,8 @@ const SIDE = 'min-w-0 flex flex-col'
 
 export function Hero() {
   return (
-    <section className="flex flex-wrap items-center gap-10">
-      <div className={`${MAIN} flex flex-col gap-6`}>
+    <section className="flex flex-wrap items-center gap-6 md:gap-10">
+      <div className={`${MAIN} flex flex-col gap-4 md:gap-6`}>
         <div className="flex items-center gap-3 text-[28px]">
           <span aria-hidden="true" className="inline-block size-[18px] shrink-0 animate-blink rounded-full bg-rec motion-reduce:animate-none" />
           REC&nbsp;&nbsp;OPEN TO ML / AI ROLES · CH + RELOCATION
@@ -19,7 +19,8 @@ export function Hero() {
         </p>
         <ContactLinks className="flex flex-wrap gap-x-7 gap-y-1 text-[28px]" />
       </div>
-      <div className={`${SIDE} flex-[1_1_300px] items-center gap-3.5`}>
+      {/* hidden on small screens so the whole first screen fits */}
+      <div className={`${SIDE} flex-[1_1_300px] items-center gap-3.5 max-md:hidden`}>
         <PixIcon name="forecast" big play />
         <Small>TAPE 000 · TRAINING…</Small>
       </div>

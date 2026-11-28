@@ -13,7 +13,8 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  /* --nav and --hero-top are measured in App.jsx (the nav wraps to several rows on phones) */
+  html { scroll-behavior: smooth; scroll-snap-type: y proximity; scroll-padding-top: var(--nav, 72px); }
   body {
     background: var(--color-scr);
     color: var(--color-fg);
@@ -27,8 +28,6 @@
   a { color: var(--color-fg); }
   a:hover { color: var(--color-hi); }
   :focus-visible { outline: 3px dashed var(--color-hi); outline-offset: 3px; }
-  section[id], header[id] { scroll-margin-top: 72px; }
-  @media (max-width: 900px) { section[id], header[id] { scroll-margin-top: 124px; } }
   @media (max-width: 600px) { body { font-size: 22px; } }
 }
 
@@ -91,6 +90,16 @@
 @keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: .75; } 48% { opacity: 1; } 82% { opacity: .85; } }
 
 .osd { text-shadow: 2px 2px 0 rgb(0 0 0 / .45), 1px 0 currentColor; }
+
+/* one section per screen: the header + hero fill the first, every other section gets its own */
+main > section { align-content: center; justify-content: center; }
+main > section:first-child { min-height: calc(100svh - var(--hero-top, 0px)); }
+main > section + section { min-height: calc(100svh - var(--nav, 72px)); scroll-snap-align: start; }
+main > section + section:last-child { min-height: calc(100svh - var(--nav, 72px) - var(--foot, 0px)); }
+
+/* each section plays in when it reaches the screen */
+main > section + section > * { transition: opacity .5s steps(4), transform .5s steps(4); }
+main > section + section:not([data-on]) > * { opacity: 0; transform: translateY(40px); }
 
 /* bars fill in steps, like an OSD volume meter */
 [data-reveal] { transform-origin: left; transition: transform 1s steps(12); }

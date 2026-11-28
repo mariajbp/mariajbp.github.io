@@ -5,24 +5,46 @@ import { About, Career, Hero, Process, Stack, Work } from './components/Sections
 import SideQuest from './components/SideQuest.jsx'
 import Contact from './components/Contact.jsx'
 
-// Bars and meters fill in when they reach the screen
+// Sections, bars and meters play in once they are a fifth of the way up the screen
 function useReveal() {
   useEffect(() => {
-    const io = new IntersectionObserver((entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.dataset.on = ''
-          io.unobserve(e.target)
-        }
-      }),
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.dataset.on = ''
+            io.unobserve(e.target)
+          }
+        }),
+      { rootMargin: '0px 0px -20% 0px' },
     )
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
+    document.querySelectorAll('[data-reveal], main > section').forEach((el) => io.observe(el))
     return () => io.disconnect()
+  }, [])
+}
+
+// Screen sizing: sections fill the viewport below the sticky nav, the hero fills what's left of the first screen
+function useScreens() {
+  useEffect(() => {
+    const fit = () => {
+      const root = document.documentElement.style
+      root.setProperty('--nav', `${document.querySelector('nav').offsetHeight}px`)
+      root.setProperty('--hero-top', `${document.querySelector('main > section').offsetTop}px`)
+      // space below Contact (gap + footer + padding), so Contact and the footer share the last screen
+      const screen = document.getElementById('screen')
+      const last = document.querySelector('main > section:last-child')
+      root.setProperty('--foot', `${screen.offsetHeight - last.offsetTop - last.offsetHeight}px`)
+    }
+    fit()
+    document.fonts.ready.then(fit)
+    addEventListener('resize', fit)
+    return () => removeEventListener('resize', fit)
   }, [])
 }
 
 export default function App() {
   useReveal()
+  useScreens()
   return (
     <>
       <Boot />
@@ -38,9 +60,9 @@ export default function App() {
         </filter>
       </svg>
       <div aria-hidden="true" className="scan pointer-events-none fixed inset-0 z-[2]" />
-      <div id="screen" className="relative z-[1] mx-auto flex max-w-[1180px] flex-col gap-14 px-6 pt-8 pb-10">
+      <div id="screen" className="relative z-[1] mx-auto flex max-w-[1180px] flex-col gap-8 px-6 pt-6 pb-10 md:gap-14 md:pt-8">
         <Header />
-        <main className="flex flex-col gap-20 md:gap-32">
+        <main className="flex flex-col">
           <Hero />
           <About />
           <Career />
